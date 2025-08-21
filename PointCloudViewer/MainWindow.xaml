@@ -1,0 +1,26 @@
+﻿<Window x:Class="PointCloudViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PointCloudViewer"
+        xmlns:h="http://helix-toolkit.org/wpf"
+        mc:Ignorable="d"
+        Title="点云可视化" Height="800" Width="1200">
+    <Grid>
+        <h:HelixViewport3D x:Name="viewport" ZoomExtentsWhenLoaded="True">
+            <h:DefaultLights/>
+        </h:HelixViewport3D>
+        <!-- 添加一个覆盖网格用于显示UI元素 -->
+        <Grid x:Name="overlayGrid">
+            <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="10" Background="#CCFFFFFF">
+                <TextBlock Text="点云可视化" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock x:Name="pointCountText" Text="0 个点"/>
+                <Button Content="加载点云" Click="LoadPointCloud_Click" Margin="0,10,0,0" Padding="10,5"/>
+                <Button Content="清除" Click="ClearPointCloud_Click" Margin="0,5,0,0" Padding="10,5"/>
+                <Slider x:Name="pointSizeSlider" Minimum="0.1" Maximum="5" Value="1" Margin="0,10,0,0" Width="150"/>
+                <TextBlock Text="点大小" HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
